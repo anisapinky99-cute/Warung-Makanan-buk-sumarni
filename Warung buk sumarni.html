@@ -1,0 +1,295 @@
+export default function WarungBukSumarni() { const menuItems = [ { name: "Tekwan", price: "Rp10.000", image: "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop", }, { name: "Model", price: "Rp10.000", image: "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?q=80&w=1200&auto=format&fit=crop", }, { name: "Pempek 4 pcs", price: "Rp5.000", image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop", }, { name: "Donat", price: "Rp2.000", image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=1200&auto=format&fit=crop", }, { name: "Aneka Gorengan 4 pcs", price: "Rp5.000", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=1200&auto=format&fit=crop", }, { name: "Pecel", price: "Rp10.000", image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop", }, ];
+
+return ( <div className="bg-[#fff7f5] text-[#5c4a4a] font-sans scroll-smooth"> {/* Navbar */} <nav className="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md shadow-sm"> <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4"> <h1 className="text-2xl font-bold tracking-wide text-[#c88c8c]" style={{ fontFamily: 'Playfair Display, serif' }}> Warung Buk Sumarni 🍜 </h1> <div className="hidden md:flex gap-6 text-sm font-medium"> <a href="#home" className="hover:text-[#d8a7a7] transition">Home</a> <a href="#menu" className="hover:text-[#d8a7a7] transition">Menu</a> <a href="#about" className="hover:text-[#d8a7a7] transition">Tentang</a> <a href="#blog" className="hover:text-[#d8a7a7] transition">Blog</a> <a href="#contact" className="hover:text-[#d8a7a7] transition">Kontak</a> </div> </div> </nav>
+
+{/* Hero Section */}
+  <section
+    id="home"
+    className="min-h-screen flex items-center justify-center px-6 bg-cover bg-center relative"
+    style={{
+      backgroundImage:
+        "url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=1600&auto=format&fit=crop')",
+    }}
+  >
+    <div className="absolute inset-0 bg-black/40"></div>
+
+    <div className="relative z-10 max-w-3xl text-center text-white">
+      <p className="mb-4 text-lg tracking-[3px] uppercase text-[#ffe5df]">
+        Kuliner Khas Palembang ✨
+      </p>
+
+      <h1
+        className="text-5xl md:text-7xl font-bold leading-tight"
+        style={{ fontFamily: 'Playfair Display, serif' }}
+      >
+        Payo Makan di <br /> Warung Buk Sumarni 🤗
+      </h1>
+
+      <p className="mt-6 text-lg md:text-xl text-[#f9e8e8]">
+        Nikmati aneka pempek, tekwan, model, laksan, gorengan,
+        pecel, dan minuman segar dengan rasa khas Palembang yang
+        menggugah selera.
+      </p>
+
+      <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <a
+          href="#menu"
+          className="bg-[#e7b8b8] hover:bg-[#d8a7a7] transition px-8 py-3 rounded-full text-white font-semibold shadow-lg"
+        >
+          Lihat Menu 🍽️
+        </a>
+
+        <a
+          href="#contact"
+          className="border border-white px-8 py-3 rounded-full hover:bg-white hover:text-[#c88c8c] transition"
+        >
+          Hubungi Kami
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* Promo */}
+  <section className="py-10 bg-[#fdeeed] text-center">
+    <h2 className="text-3xl font-bold text-[#c88c8c]" style={{ fontFamily: 'Playfair Display, serif' }}>
+      Promo Spesial 🎉
+    </h2>
+    <p className="mt-4 text-lg">
+      Beli banyak lebih hemat! Gratis es teh untuk pembelian di atas Rp50.000.
+    </p>
+  </section>
+
+  {/* Menu Section */}
+  <section id="menu" className="py-20 px-6 max-w-7xl mx-auto">
+    <div className="text-center mb-14">
+      <h2 className="text-5xl font-bold text-[#c88c8c]" style={{ fontFamily: 'Playfair Display, serif' }}>
+        Koleksi Menu 🍴
+      </h2>
+      <p className="mt-4 text-lg text-[#8c6b6b]">
+        Aneka makanan dan minuman favorit khas Palembang.
+      </p>
+    </div>
+
+    {/* Filter Buttons */}
+    <div className="flex flex-wrap justify-center gap-4 mb-12">
+      {[
+        "Pempek",
+        "Tekwan",
+        "Model",
+        "Gorengan",
+        "Pecel",
+        "Minuman",
+      ].map((item) => (
+        <button
+          key={item}
+          className="px-5 py-2 rounded-full bg-[#f8dcdc] hover:bg-[#e7b8b8] hover:text-white transition shadow-sm"
+        >
+          {item}
+        </button>
+      ))}
+    </div>
+
+    {/* Cards */}
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {menuItems.map((item, index) => (
+        <div
+          key={index}
+          className="bg-white rounded-[30px] overflow-hidden shadow-lg hover:-translate-y-2 transition duration-300"
+        >
+          <div className="overflow-hidden">
+            <img
+              src={item.image}
+              alt={item.name}
+              className="w-full h-64 object-cover hover:scale-110 transition duration-500"
+            />
+          </div>
+
+          <div className="p-6">
+            <h3 className="text-2xl font-semibold mb-2">{item.name}</h3>
+            <p className="text-[#d8a7a7] font-bold text-lg mb-4">{item.price}</p>
+
+            <div className="flex gap-3">
+              <button className="flex-1 bg-[#e7b8b8] hover:bg-[#d8a7a7] transition text-white py-2 rounded-full">
+                Lihat Detail
+              </button>
+
+              <button className="px-4 py-2 border border-[#e7b8b8] rounded-full hover:bg-[#f8dcdc] transition">
+                ❤️
+              </button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* Detail Section */}
+  <section className="py-20 bg-[#fff0ef] px-6">
+    <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 items-center">
+      <img
+        src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?q=80&w=1200&auto=format&fit=crop"
+        alt="Pempek"
+        className="rounded-[35px] shadow-xl h-[500px] object-cover w-full"
+      />
+
+      <div>
+        <h2 className="text-5xl font-bold text-[#c88c8c] mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
+          Pempek Khas Palembang 🥟
+        </h2>
+
+        <p className="text-lg leading-relaxed text-[#7d6666]">
+          Pempek khas Palembang dengan kuah cuko yang nikmat dan cita rasa autentik.
+          Disajikan fresh setiap hari dengan bahan pilihan terbaik.
+        </p>
+
+        <div className="mt-8 bg-white p-6 rounded-3xl shadow-md">
+          <h3 className="text-2xl font-semibold mb-3">Best Seller ⭐</h3>
+          <p>
+            Tekwan menjadi menu favorit para pelanggan karena kuahnya yang gurih,
+            hangat, dan sangat cocok disantap bersama keluarga.
+          </p>
+        </div>
+
+        <div className="mt-8 flex gap-4 flex-wrap">
+          <button className="bg-[#e7b8b8] text-white px-8 py-3 rounded-full hover:bg-[#d8a7a7] transition">
+            Tambah ke Wishlist 💖
+          </button>
+
+          <button className="border border-[#d8a7a7] px-8 py-3 rounded-full hover:bg-[#f8dcdc] transition">
+            Cari Menu Lain 🔍
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* About */}
+  <section id="about" className="py-20 px-6 max-w-6xl mx-auto">
+    <div className="grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 className="text-5xl font-bold text-[#c88c8c] mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
+          Tentang Kami 🌸
+        </h2>
+
+        <p className="text-lg leading-relaxed text-[#7d6666] mb-5">
+          Warung Buk Sumarni hadir untuk membantu para pencinta kuliner menikmati
+          makanan khas Palembang dengan rasa autentik dan harga terjangkau.
+        </p>
+
+        <p className="text-lg leading-relaxed text-[#7d6666]">
+          Kami memiliki visi menghadirkan makanan rumahan yang lezat, higienis,
+          dan cocok untuk semua kalangan.
+        </p>
+
+        <div className="mt-8 bg-[#fff0ef] rounded-3xl p-6 shadow-md">
+          <h3 className="text-2xl font-semibold mb-3">Alamat Warung 📍</h3>
+          <p>
+            Komplek Pasar Sumber Agung Jalan arah SMPN 1 Selat Penuguan Banyuasin.
+          </p>
+        </div>
+      </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1200&auto=format&fit=crop"
+        alt="Tim Kuliner"
+        className="rounded-[35px] shadow-xl h-[500px] object-cover w-full"
+      />
+    </div>
+  </section>
+
+  {/* Blog */}
+  <section id="blog" className="py-20 bg-[#fff0ef] px-6">
+    <div className="max-w-6xl mx-auto">
+      <div className="text-center mb-12">
+        <h2 className="text-5xl font-bold text-[#c88c8c]" style={{ fontFamily: 'Playfair Display, serif' }}>
+          Blog Kuliner ✨
+        </h2>
+        <p className="mt-4 text-lg text-[#8c6b6b]">
+          Tips dan inspirasi kuliner khas Palembang.
+        </p>
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-8">
+        {[
+          "Tips memilih pempek enak",
+          "Kuliner favorit keluarga",
+          "Minuman segar pendamping tekwan",
+        ].map((title, index) => (
+          <div key={index} className="bg-white rounded-[30px] p-6 shadow-lg hover:-translate-y-2 transition">
+            <div className="text-5xl mb-4">🍜</div>
+            <h3 className="text-2xl font-semibold mb-3">{title}</h3>
+            <p className="text-[#7d6666]">
+              Temukan berbagai inspirasi kuliner dan tips makanan lezat untuk keluarga.
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Contact */}
+  <section id="contact" className="py-20 px-6 max-w-6xl mx-auto">
+    <div className="text-center mb-12">
+      <h2 className="text-5xl font-bold text-[#c88c8c]" style={{ fontFamily: 'Playfair Display, serif' }}>
+        Kontak Kami 💌
+      </h2>
+      <p className="mt-4 text-lg text-[#8c6b6b]">
+        Hubungi kami untuk pemesanan atau informasi lainnya.
+      </p>
+    </div>
+
+    <div className="grid lg:grid-cols-2 gap-10">
+      <form className="bg-white rounded-[35px] p-8 shadow-lg space-y-5">
+        <input
+          type="text"
+          placeholder="Nama Lengkap"
+          className="w-full border border-[#f0d3d3] rounded-2xl px-5 py-3 outline-none focus:ring-2 focus:ring-[#e7b8b8]"
+        />
+
+        <input
+          type="email"
+          placeholder="Email"
+          className="w-full border border-[#f0d3d3] rounded-2xl px-5 py-3 outline-none focus:ring-2 focus:ring-[#e7b8b8]"
+        />
+
+        <textarea
+          rows="5"
+          placeholder="Pesan Anda"
+          className="w-full border border-[#f0d3d3] rounded-2xl px-5 py-3 outline-none focus:ring-2 focus:ring-[#e7b8b8]"
+        ></textarea>
+
+        <button className="bg-[#e7b8b8] hover:bg-[#d8a7a7] transition text-white px-8 py-3 rounded-full">
+          Kirim Pesan
+        </button>
+      </form>
+
+      <div className="bg-[#fff0ef] rounded-[35px] p-8 shadow-lg">
+        <h3 className="text-3xl font-bold mb-6">Informasi Warung 🍽️</h3>
+
+        <div className="space-y-5 text-lg">
+          <p>📧 Email: warungbuksumarni@gmail.com</p>
+          <p>📱 WhatsApp: 08xxxxxxxxxx</p>
+          <p>
+            📍 Komplek Pasar Sumber Agung Jalan arah SMPN 1 Selat Penuguan Banyuasin
+          </p>
+        </div>
+
+        <div className="mt-8 flex gap-4 text-3xl">
+          <span>📸</span>
+          <span>🎵</span>
+          <span>🛍️</span>
+          <span>📌</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Footer */}
+  <footer className="bg-[#c88c8c] text-white text-center py-6 mt-10">
+    <p>
+      © 2026 Warung Buk Sumarni • Kuliner khas Palembang yang lezat dan menggugah selera 🤍
+    </p>
+  </footer>
+</div>
+
+); }
